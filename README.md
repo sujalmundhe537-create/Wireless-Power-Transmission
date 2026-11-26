@@ -2,7 +2,7 @@
 
 This working model lights an LED using energy carried through the air by an oscillating magnetic field, with no wires to the load.
 
-🌐 **Project website:** https://USERNAME.github.io/Wireless-Power-Transmission/
+🌐 **Project website:** https://sujalmundhe537-create.github.io/Wireless-Power-Transmission/
 
 ![Prototype](assets/images/prototype-angle.jpg)
 
