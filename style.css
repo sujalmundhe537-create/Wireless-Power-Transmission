@@ -192,8 +192,15 @@ section { padding: 96px 0; border-bottom: 1px solid var(--border-subtle); scroll
 .gallery img:hover { transform: scale(1.03); border-color: var(--border-active); }
 
 /* Team */
-.team-grid { display: flex; justify-content: center; }
-.team-card { text-align: center; max-width: 340px; }
+.team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.team-card { text-align: center; }
+.team-avatar.initials {
+  display: grid; place-items: center; background: var(--bg-elevated);
+  font-family: var(--font-mono); font-size: 1.8rem; font-weight: 600; color: var(--accent-copper);
+}
+.guide-card { display: flex; align-items: center; gap: 28px; margin-bottom: 24px; border-color: var(--border-medium); }
+.guide-card .team-avatar { margin: 0; flex-shrink: 0; }
+.team-avatar.guide { background: var(--accent-copper); color: var(--bg-deep); }
 .team-avatar { width: 110px; height: 110px; margin: 0 auto 18px; border-radius: 50%; overflow: hidden; border: 2px solid var(--accent-copper); }
 .team-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 30%; }
 .team-link { display: inline-block; margin-top: 12px; font-family: var(--font-mono); font-size: 0.8rem; color: var(--accent-copper); }
@@ -215,7 +222,8 @@ section { padding: 96px 0; border-bottom: 1px solid var(--border-subtle); scroll
 @media (max-width: 900px) {
   .grid-2, .grid-3 { grid-template-columns: 1fr; }
   .steps, .hero-stats { grid-template-columns: repeat(2, 1fr); }
-  .gallery { grid-template-columns: repeat(2, 1fr); }
+  .gallery, .team-grid { grid-template-columns: repeat(2, 1fr); }
+  .guide-card { flex-direction: column; text-align: center; }
   .timeline-entry { flex-direction: column; align-items: flex-start; }
   .timeline-thumb { width: 100%; height: 200px; }
   .section-title { font-size: 1.8rem; }

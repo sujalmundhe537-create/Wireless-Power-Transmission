@@ -41,6 +41,14 @@ A 9 V battery powers a single-transistor oscillator (slayer exciter / mini Tesla
 ## Applications
 Wireless phone chargers (Qi), EV charging pads, medical implants, electric toothbrushes, RFID/NFC cards, robotics.
 
-## Author
-**Sujal Mundhe**: design, coil winding, soldering, assembly & testing.
+## Team Tech Titans
+| # | Member |
+|---|---|
+| 1 | Sujal Mundhe |
+| 2 | Aditya Kasar |
+| 3 | Rohit Revgade |
+| 4 | Swaham Gade |
+
+**Project Guide:** Kiran Wakchaure Sir
+
 Built at the makerspace by following a YouTube tutorial.
