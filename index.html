@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wireless Power Transmission Model | Sujal Mundhe</title>
+  <meta name="description" content="Wireless Power Transmission model: a single-transistor resonant coil (slayer exciter / mini Tesla coil) that transfers energy through electromagnetic induction without wires.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="scrollProgress"></div>
+
+  <header class="site-header">
+    <div class="container nav-container">
+      <a href="#hero" class="brand-logo">
+        <span class="brand-mark">⚡</span>
+        <span class="brand-text-block">
+          <span class="brand-name">WPT MODEL</span>
+          <span class="brand-motto">Power Without Wires</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" id="desktopNav">
+        <a href="#hero">Home</a>
+        <a href="#about">About</a>
+        <a href="#problem">Problem</a>
+        <a href="#solution">Solution</a>
+        <a href="#principle">Principle</a>
+        <a href="#components">Components</a>
+        <a href="#circuit">Circuit</a>
+        <a href="#build">Build</a>
+        <a href="#demo">Demo</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+        <a href="#applications">Applications</a>
+        <a href="#team">Team</a>
+        <a href="#learnings">Learnings</a>
+      </nav>
+      <button class="hamburger-btn" id="hamburger" aria-label="Open menu">☰</button>
+    </div>
+  </header>
+  <div class="mobile-nav-overlay" id="mobileNav"></div>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="container hero-grid">
+      <div class="hero-meta">MAKERSPACE PROJECT • ELECTROMAGNETICS • HANDS-ON BUILD</div>
+      <h1 class="hero-title">Wireless Power Transmission</h1>
+      <p class="hero-subtitle">A working model that lights an LED using energy transferred through an oscillating magnetic field. No wires connect the coil to the load.</p>
+      <div class="hero-actions">
+        <a href="#about" class="btn btn-primary">Explore Project</a>
+        <a href="#principle" class="btn btn-secondary">View Working Principle</a>
+        <a href="#demo" class="btn btn-secondary">▶ Watch Demo</a>
+      </div>
+      <div class="hero-figure">
+        <img src="assets/images/prototype-angle.jpg" alt="Wireless power transmission prototype with copper secondary coil, primary loop and transistor circuit" class="zoomable">
+        <span class="real-photo-badge">Real prototype photo</span>
+      </div>
+      <div class="hero-stats">
+        <div><span class="stat-val">9 V</span><span class="stat-label">Battery supply</span></div>
+        <div><span class="stat-val">1</span><span class="stat-label">Transistor oscillator</span></div>
+        <div><span class="stat-val">2</span><span class="stat-label">Coupled coils</span></div>
+        <div><span class="stat-val">0</span><span class="stat-label">Wires to the load</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Overview &amp; Scope</span>
+        <h2 class="section-title">About the Project</h2>
+        <p class="section-desc">This project demonstrates <strong>wireless power transmission (WPT)</strong>, which sends electrical energy from a source to a load without a physical wire. A 9 V battery drives a single-transistor oscillator connected to a coil pair: a few turns of thick wire (primary) wound around a tall coil of many turns of thin enamelled copper wire (secondary). The circuit oscillates at high frequency, builds up a strong alternating electromagnetic field around the coil, and that field transfers energy to light an LED.</p>
+      </div>
+      <div class="grid-2">
+        <div class="about-feature-img"><img src="assets/images/prototype-top.jpg" alt="Top view of prototype" class="zoomable"></div>
+        <div class="spec-list">
+          <div class="spec-row"><span>Project type</span><span>Wireless power transmission demonstrator</span></div>
+          <div class="spec-row"><span>Circuit topology</span><span>Single-transistor self-oscillator (slayer exciter / mini Tesla coil)</span></div>
+          <div class="spec-row"><span>Power source</span><span>9 V battery</span></div>
+          <div class="spec-row"><span>Coupling</span><span>Inductive / resonant magnetic coupling</span></div>
+          <div class="spec-row"><span>Output indicator</span><span>Red LED</span></div>
+          <div class="spec-row"><span>Build</span><span>Hand-soldered circuit board, hand-wound coils, mounted on a base board</span></div>
+          <div class="spec-row"><span>Reference</span><span>Built after following a YouTube tutorial</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROBLEM -->
+  <section id="problem">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Context &amp; Challenge</span>
+        <h2 class="section-title">The Problem</h2>
+        <p class="section-desc">Almost every electronic device today depends on cables and connectors for power. Wired power has real limitations.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-mono-tag">01 / Wired Power</div>
+          <h3 class="card-title">Limitations of cables</h3>
+          <ul class="bullet-list">
+            <li>Connectors wear out, corrode and break with repeated plugging.</li>
+            <li>Cables limit mobility and create clutter and tripping hazards.</li>
+            <li>Exposed contacts are dangerous in wet or explosive environments.</li>
+            <li>Sealed or implanted devices (e.g. medical implants) cannot easily use a plug.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <div class="card-mono-tag">02 / Objective</div>
+          <h3 class="card-title">What this model sets out to show</h3>
+          <ul class="bullet-list">
+            <li>Show that energy can travel through air using a magnetic field.</li>
+            <li>Build it from low-cost, easily available components.</li>
+            <li>Give a clear, visible result: an LED that lights up without any connection to the load.</li>
+            <li>Learn about oscillators, coils, induction and resonance by building them hands-on.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTION -->
+  <section id="solution">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Engineering Concept</span>
+        <h2 class="section-title">Our Solution</h2>
+        <p class="section-desc">A compact transmitter made of a transistor oscillator and two coupled coils. It turns DC battery power into a high-frequency alternating magnetic field, which can be picked up without contact.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card"><div class="card-mono-tag">01 / Source</div><h3 class="card-title">9 V DC Supply</h3><p class="card-text">A standard 9 V battery powers the circuit through a push-button switch, so the transmitter only runs while the button is pressed.</p></div>
+        <div class="card"><div class="card-mono-tag">02 / Oscillator</div><h3 class="card-title">Transistor Switching</h3><p class="card-text">An NPN transistor switches the primary coil on and off thousands of times per second, driven by feedback from the secondary coil.</p></div>
+        <div class="card"><div class="card-mono-tag">03 / Primary</div><h3 class="card-title">Primary Coil</h3><p class="card-text">A few turns of thick insulated wire wrapped around the base of the secondary. It carries the switched current and produces the changing magnetic field.</p></div>
+        <div class="card"><div class="card-mono-tag">04 / Secondary</div><h3 class="card-title">Secondary Coil</h3><p class="card-text">Hundreds of turns of thin enamelled copper wire on a cylindrical former. It steps up the voltage and forms the resonant part of the system.</p></div>
+        <div class="card"><div class="card-mono-tag">05 / Field</div><h3 class="card-title">Electromagnetic Field</h3><p class="card-text">The oscillating coil surrounds itself with a strong alternating field that carries energy through the air.</p></div>
+        <div class="card"><div class="card-mono-tag">06 / Load</div><h3 class="card-title">LED Indicator</h3><p class="card-text">The LED glows when the transmitter is energised, giving visible proof that power is being generated and transferred.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPLE -->
+  <section id="principle">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Operating Physics</span>
+        <h2 class="section-title">Working Principle</h2>
+        <p class="section-desc">The model works on <strong>electromagnetic induction</strong>, discovered by Michael Faraday, and on <strong>resonant inductive coupling</strong>, demonstrated by Nikola Tesla.</p>
+      </div>
+
+      <div class="principle-diagram card">
+        <svg viewBox="0 0 900 300" role="img" aria-label="Diagram of transmitter coil, magnetic field lines and receiver">
+          <defs>
+            <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#a1a7b5"/></marker>
+          </defs>
+          <rect x="30" y="110" width="120" height="80" rx="8" fill="#181a20" stroke="#525866"/>
+          <text x="90" y="145" fill="#f4f5f7" font-size="15" text-anchor="middle" font-family="Inter">9 V DC</text>
+          <text x="90" y="168" fill="#68707d" font-size="12" text-anchor="middle" font-family="JetBrains Mono">battery</text>
+          <line x1="150" y1="150" x2="210" y2="150" stroke="#a1a7b5" stroke-width="2" marker-end="url(#arr)"/>
+          <rect x="215" y="110" width="140" height="80" rx="8" fill="#181a20" stroke="#525866"/>
+          <text x="285" y="145" fill="#f4f5f7" font-size="15" text-anchor="middle" font-family="Inter">Oscillator</text>
+          <text x="285" y="168" fill="#68707d" font-size="12" text-anchor="middle" font-family="JetBrains Mono">DC → HF AC</text>
+          <line x1="355" y1="150" x2="415" y2="150" stroke="#a1a7b5" stroke-width="2" marker-end="url(#arr)"/>
+          <g>
+            <rect x="425" y="70" width="60" height="160" rx="6" fill="#3a2414" stroke="#c47a3a"/>
+            <g stroke="#e08a43" stroke-width="2">
+              <line x1="425" y1="85" x2="485" y2="90"/><line x1="425" y1="100" x2="485" y2="105"/><line x1="425" y1="115" x2="485" y2="120"/>
+              <line x1="425" y1="130" x2="485" y2="135"/><line x1="425" y1="145" x2="485" y2="150"/><line x1="425" y1="160" x2="485" y2="165"/>
+              <line x1="425" y1="175" x2="485" y2="180"/><line x1="425" y1="190" x2="485" y2="195"/>
+            </g>
+            <ellipse cx="455" cy="215" rx="40" ry="8" fill="none" stroke="#e8d36b" stroke-width="3"/>
+            <text x="455" y="258" fill="#f4f5f7" font-size="13" text-anchor="middle" font-family="Inter">Primary + Secondary</text>
+          </g>
+          <g fill="none" stroke="#6b7280" stroke-dasharray="5 5" stroke-width="1.5">
+            <path d="M500,150 C560,60 640,60 700,150"/>
+            <path d="M500,150 C560,240 640,240 700,150"/>
+            <path d="M500,150 C580,20 660,20 720,150"/>
+            <path d="M500,150 C580,280 660,280 720,150"/>
+          </g>
+          <text x="600" y="155" fill="#a1a7b5" font-size="13" text-anchor="middle" font-family="JetBrains Mono">alternating B-field</text>
+          <circle cx="790" cy="150" r="26" fill="#2a0d0d" stroke="#ef4444" stroke-width="2"/>
+          <circle cx="790" cy="150" r="12" fill="#ef4444"><animate attributeName="opacity" values="1;0.35;1" dur="1.2s" repeatCount="indefinite"/></circle>
+          <text x="790" y="205" fill="#f4f5f7" font-size="14" text-anchor="middle" font-family="Inter">LED glows</text>
+        </svg>
+      </div>
+
+      <div class="grid-2" style="margin-top:32px">
+        <div class="card">
+          <div class="card-mono-tag">Law 01 / Faraday's Law of Induction</div>
+          <div class="formula">ε = − N · dΦ / dt</div>
+          <p class="card-text">A changing magnetic flux Φ through a coil of N turns induces a voltage ε. Current switching rapidly in the primary creates a fast-changing flux, which induces voltage in the coil and in anything conductive nearby.</p>
+        </div>
+        <div class="card">
+          <div class="card-mono-tag">Law 02 / Resonance</div>
+          <div class="formula">f₀ = 1 / (2π √(L·C))</div>
+          <p class="card-text">The secondary coil's inductance L and its self-capacitance C set a natural resonant frequency. The circuit oscillates at this frequency, so energy builds up efficiently with each cycle and produces a strong field.</p>
+        </div>
+      </div>
+
+      <div class="steps">
+        <div class="step"><span class="step-no">STEP 01</span><h4>Switch ON</h4><p>Pressing the button connects the 9 V battery. Current flows through the resistor into the transistor's base and turns it on.</p></div>
+        <div class="step"><span class="step-no">STEP 02</span><h4>Primary current</h4><p>With the transistor on, current flows through the primary coil and creates a magnetic field that links to the secondary coil.</p></div>
+        <div class="step"><span class="step-no">STEP 03</span><h4>Feedback &amp; oscillation</h4><p>The voltage induced in the secondary feeds back to the base and switches the transistor off, then on again. The circuit self-oscillates at high frequency.</p></div>
+        <div class="step"><span class="step-no">STEP 04</span><h4>Wireless transfer</h4><p>The rapidly alternating field around the coil carries energy through the air and lights the LED. This shows power transmitted without wires.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPONENTS -->
+  <section id="components">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Bill of Materials</span>
+        <h2 class="section-title">Components Used</h2>
+        <p class="section-desc">Every part is low-cost and easy to find at a local electronics shop.</p>
+      </div>
+      <div class="table-wrap">
+        <table class="bom">
+          <thead><tr><th>#</th><th>Component</th><th>Specification</th><th>Qty</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>01</td><td>Battery</td><td>9 V + snap connector</td><td>1</td><td>Power source</td></tr>
+            <tr><td>02</td><td>NPN transistor</td><td>e.g. 2N2222 / BC547 / 2N3904</td><td>1</td><td>High-speed switch / oscillator</td></tr>
+            <tr><td>03</td><td>Resistor</td><td>Base bias resistor (≈ 10 kΩ – 22 kΩ)</td><td>1–2</td><td>Limits base current, biases transistor</td></tr>
+            <tr><td>04</td><td>LED</td><td>5 mm red</td><td>1</td><td>Indicator / output load</td></tr>
+            <tr><td>05</td><td>Push button</td><td>Tactile switch</td><td>1</td><td>Turns the transmitter ON</td></tr>
+            <tr><td>06</td><td>Enamelled copper wire</td><td>Thin gauge, hundreds of turns</td><td>—</td><td>Secondary coil</td></tr>
+            <tr><td>07</td><td>Insulated wire</td><td>Thick single-core</td><td>—</td><td>Primary coil (2–3 turns)</td></tr>
+            <tr><td>08</td><td>Coil former</td><td>PVC / cardboard tube</td><td>1</td><td>Support for the secondary coil</td></tr>
+            <tr><td>09</td><td>PCB / perf board</td><td>Small copper board</td><td>1</td><td>Mounting the circuit</td></tr>
+            <tr><td>10</td><td>Base board</td><td>Board with black tape finish</td><td>1</td><td>Mounting the whole model</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Note: exact part numbers and resistor values depend on the tutorial followed. Update this table with the values on your board.</p>
+    </div>
+  </section>
+
+  <!-- CIRCUIT -->
+  <section id="circuit">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Electronics</span>
+        <h2 class="section-title">Circuit Diagram</h2>
+        <p class="section-desc">This is the standard single-transistor "slayer exciter" circuit used in this type of wireless power model.</p>
+      </div>
+      <div class="card schematic">
+        <svg viewBox="0 0 760 380" role="img" aria-label="Slayer exciter schematic">
+          <g stroke="#d1d5db" stroke-width="2" fill="none">
+            <!-- battery -->
+            <line x1="80" y1="170" x2="80" y2="210"/>
+            <line x1="60" y1="210" x2="100" y2="210"/>
+            <line x1="70" y1="222" x2="90" y2="222"/>
+            <line x1="80" y1="222" x2="80" y2="320"/>
+            <line x1="80" y1="170" x2="80" y2="60"/>
+            <!-- top rail with switch -->
+            <line x1="80" y1="60" x2="160" y2="60"/>
+            <circle cx="165" cy="60" r="4"/>
+            <line x1="168" y1="57" x2="205" y2="42"/>
+            <circle cx="210" cy="60" r="4"/>
+            <line x1="214" y1="60" x2="420" y2="60"/>
+            <!-- resistor to base -->
+            <line x1="300" y1="60" x2="300" y2="110"/>
+            <path d="M300,110 l-8,6 l16,8 l-16,8 l16,8 l-16,8 l16,8 l-8,6"/>
+            <line x1="300" y1="162" x2="300" y2="230"/>
+            <!-- primary coil -->
+            <line x1="420" y1="60" x2="420" y2="90"/>
+            <path d="M420,90 a10,10 0 1,1 0,20 a10,10 0 1,1 0,20 a10,10 0 1,1 0,20"/>
+            <line x1="420" y1="150" x2="420" y2="200"/>
+            <!-- transistor -->
+            <circle cx="410" cy="230" r="28"/>
+            <line x1="395" y1="212" x2="395" y2="248"/>
+            <line x1="300" y1="230" x2="395" y2="230"/>
+            <line x1="395" y1="220" x2="420" y2="200"/>
+            <line x1="395" y1="240" x2="420" y2="262"/>
+            <line x1="420" y1="262" x2="420" y2="320"/>
+            <!-- ground rail -->
+            <line x1="80" y1="320" x2="420" y2="320"/>
+            <!-- LED base-emitter (reverse) -->
+            <line x1="300" y1="230" x2="300" y2="262"/>
+            <path d="M288,282 L312,282 L300,262 Z"/>
+            <line x1="288" y1="262" x2="312" y2="262"/>
+            <line x1="300" y1="282" x2="300" y2="320"/>
+            <!-- secondary coil (base node to open top end) -->
+            <line x1="300" y1="230" x2="230" y2="230"/>
+            <line x1="230" y1="230" x2="230" y2="215"/>
+            <path d="M230,215 a7,7 0 1,0 0,-14 a7,7 0 1,0 0,-14 a7,7 0 1,0 0,-14 a7,7 0 1,0 0,-14 a7,7 0 1,0 0,-14 a7,7 0 1,0 0,-14 a7,7 0 1,0 0,-14 a7,7 0 1,0 0,-14"/>
+            <line x1="230" y1="103" x2="230" y2="96"/>
+            <circle cx="230" cy="91" r="5"/>
+          </g>
+          <g fill="#ef4444"><path d="M314,266 l10,-8 M316,274 l10,-8" stroke="#ef4444" stroke-width="2"/></g>
+          <g font-family="JetBrains Mono" font-size="13" fill="#a1a7b5">
+            <text x="20" y="200">+9V</text>
+            <text x="165" y="35">S1</text>
+            <text x="312" y="140">R1</text>
+            <text x="440" y="125">L1 primary</text>
+            <text x="445" y="236">Q1 NPN</text>
+            <text x="330" y="290">LED</text>
+            <text x="120" y="150">L2 secondary</text>
+            <text x="120" y="170">(many turns)</text>
+            <text x="244" y="95">open end</text>
+            <text x="200" y="345">GND</text>
+          </g>
+        </svg>
+      </div>
+      <div class="grid-3" style="margin-top:24px">
+        <div class="card"><div class="card-mono-tag">Q1</div><p class="card-text">Collector goes to the primary coil, emitter to ground, and the base is driven by the bottom of the secondary coil.</p></div>
+        <div class="card"><div class="card-mono-tag">R1</div><p class="card-text">Biases the base so the oscillation can start when the button is pressed.</p></div>
+        <div class="card"><div class="card-mono-tag">LED</div><p class="card-text">Connected across base and emitter. It protects the transistor from reverse voltage and glows while the circuit oscillates.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUILD -->
+  <section id="build">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Fabrication</span>
+        <h2 class="section-title">Build Process</h2>
+        <p class="section-desc">The model was built step by step at the makerspace, following a YouTube tutorial.</p>
+      </div>
+      <div class="timeline">
+        <div class="timeline-entry">
+          <div class="timeline-text"><span class="step-no">PHASE 01</span><h4>Winding the secondary coil</h4><p>Thin enamelled copper wire was wound neatly around a cylindrical tube, with turns kept tight and side by side. Both ends were secured with tape.</p></div>
+        </div>
+        <div class="timeline-entry">
+          <div class="timeline-text"><span class="step-no">PHASE 02</span><h4>Soldering the circuit</h4><p>The transistor, resistor, LED, push button and battery connector were soldered onto a small copper board.</p></div>
+          <img src="assets/images/soldering.jpg" alt="Soldering the circuit" class="timeline-thumb zoomable">
+        </div>
+        <div class="timeline-entry">
+          <div class="timeline-text"><span class="step-no">PHASE 03</span><h4>Primary coil &amp; assembly</h4><p>A few turns of thick insulated wire were wrapped around the base of the secondary as the primary. Everything was then mounted on the base board and wired up.</p></div>
+          <img src="assets/images/assembly-1.jpg" alt="Assembling the model" class="timeline-thumb zoomable">
+        </div>
+        <div class="timeline-entry">
+          <div class="timeline-text"><span class="step-no">PHASE 04</span><h4>Testing</h4><p>With the 9 V battery connected and the button pressed, the LED lit up, confirming that the oscillator and the wireless power transfer work.</p></div>
+          <img src="assets/images/assembly-2.jpg" alt="Testing the model" class="timeline-thumb zoomable">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DEMO -->
+  <section id="demo">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Physical Verification</span>
+        <h2 class="section-title">Working Demo</h2>
+        <p class="section-desc">Video of the working model: pressing the button starts the oscillator and the LED glows.</p>
+      </div>
+      <div class="video-wrap">
+        <video controls playsinline preload="metadata" poster="assets/images/demo-poster.jpg">
+          <source src="assets/video/demo.mp4" type="video/mp4">
+          Your browser does not support the video tag.
+        </video>
+      </div>
+      <div class="gallery">
+        <img src="assets/images/prototype-angle.jpg" alt="Prototype angle view" class="zoomable">
+        <img src="assets/images/prototype-top.jpg" alt="Prototype top view" class="zoomable">
+        <img src="assets/images/soldering.jpg" alt="Soldering" class="zoomable">
+        <img src="assets/images/assembly-1.jpg" alt="Assembly" class="zoomable">
+        <img src="assets/images/assembly-2.jpg" alt="Testing" class="zoomable">
+      </div>
+    </div>
+  </section>
+
+  <!-- TROUBLESHOOTING -->
+  <section id="troubleshooting">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Debugging</span>
+        <h2 class="section-title">Troubleshooting</h2>
+        <p class="section-desc">Common problems with this circuit and how to fix them.</p>
+      </div>
+      <div class="grid-2">
+        <div class="card"><div class="card-mono-tag">Issue 01</div><h3 class="card-title">LED does not glow</h3><p class="card-text">Swap the two ends of the primary coil. If the feedback phase is wrong, the circuit will not oscillate.</p></div>
+        <div class="card"><div class="card-mono-tag">Issue 02</div><h3 class="card-title">Transistor gets hot</h3><p class="card-text">Check the base resistor value and the LED/diode across base-emitter. Press the button only for short bursts.</p></div>
+        <div class="card"><div class="card-mono-tag">Issue 03</div><h3 class="card-title">No continuity in coil</h3><p class="card-text">The enamel coating must be scraped or burned off the wire ends before soldering.</p></div>
+        <div class="card"><div class="card-mono-tag">Issue 04</div><h3 class="card-title">Weak output</h3><p class="card-text">Use a fresh 9 V battery, wind the secondary turns tightly, and keep the primary close to the bottom of the secondary.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPLICATIONS -->
+  <section id="applications">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Real-World Use</span>
+        <h2 class="section-title">Applications of Wireless Power</h2>
+      </div>
+      <div class="grid-3">
+        <div class="card"><h3 class="card-title">📱 Wireless phone chargers</h3><p class="card-text">Qi charging pads use the same inductive coupling principle.</p></div>
+        <div class="card"><h3 class="card-title">🚗 Electric vehicle charging</h3><p class="card-text">Inductive charging pads for EVs and buses without plugs.</p></div>
+        <div class="card"><h3 class="card-title">🩺 Medical implants</h3><p class="card-text">Powering pacemakers and implants through the skin.</p></div>
+        <div class="card"><h3 class="card-title">🪥 Household devices</h3><p class="card-text">Electric toothbrushes and smartwatches charge in sealed, waterproof bodies.</p></div>
+        <div class="card"><h3 class="card-title">🏭 Industrial &amp; robotics</h3><p class="card-text">Rotating joints and AGVs that cannot use slip rings or cables.</p></div>
+        <div class="card"><h3 class="card-title">🏷️ RFID &amp; NFC</h3><p class="card-text">Contactless cards and tags powered by the reader's field.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">People</span>
+        <h2 class="section-title">Developed By</h2>
+      </div>
+      <div class="team-grid">
+        <div class="card team-card">
+          <div class="team-avatar"><img src="assets/images/assembly-2.jpg" alt="Sujal Mundhe"></div>
+          <h3 class="card-title">Sujal Mundhe</h3>
+          <p class="card-text">Design, coil winding, soldering, assembly &amp; testing</p>
+          <a class="team-link" href="mailto:sujalmundhe537@gmail.com">sujalmundhe537@gmail.com</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEARNINGS -->
+  <section id="learnings">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-eyebrow">Reflection</span>
+        <h2 class="section-title">New Things Learned</h2>
+      </div>
+      <div class="grid-2">
+        <ul class="bullet-list card">
+          <li>How electromagnetic induction and Faraday's law work in practice.</li>
+          <li>How a single transistor can make a self-oscillating circuit.</li>
+          <li>Why resonance increases the strength of the field.</li>
+          <li>Neat, consistent coil winding with enamelled wire.</li>
+        </ul>
+        <ul class="bullet-list card">
+          <li>Soldering techniques and the use of a soldering station.</li>
+          <li>Reading and building a circuit from a schematic.</li>
+          <li>Step-by-step troubleshooting of a non-working circuit.</li>
+          <li>Documenting a project and publishing it on GitHub.</li>
+        </ul>
+      </div>
+      <div class="conclusion card">
+        <div class="card-mono-tag">Conclusion</div>
+        <p class="card-text">The model shows that electrical energy can be transferred through air using an oscillating magnetic field. Built from a battery, a transistor and two hand-wound coils, it demonstrates the same principle used in wireless chargers, EV charging pads and medical implants.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Wireless Power Transmission Model • Sujal Mundhe • Built with ⚡ and copper wire</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox"><img alt=""></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
